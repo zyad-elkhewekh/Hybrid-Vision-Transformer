@@ -3,7 +3,7 @@
 My attempt at a **simple, from-scratch PyTorch implementation** of Google's **Vision Transformer (ViT)**(built without pre-trained backbones)that swaps plain patch projection for a **multi-layer convolutional hybrid stem** and is specifically for a **256×256 overhead scene image classification task**.
 
 > [!NOTE]
-> This is intentionally an educational implementation rather than a full reproduction of every training trick or scale in the original paper.
+> This is intentionally an educational implementation rather than a full reproduction of every training trick or scale in the original paper, as I am trying to understand ViTs from the paper that introduced them in 2020, and also make a custom edit to the architecture to tailor them to a specific task at hand.
 
 ---
 
@@ -25,3 +25,16 @@ flowchart LR
     C --> D["Transformer Encoder × L<br/>(LayerNorm → Multi-Head Self-Attention → MLP)"]
     D --> E["[CLS] Representation"]
     E --> F["Classification Head<br/>(11 Overhead Scene Classes)"]
+
+
+## Repository Structure
+
+* `configs/` — YAML experiment configs (such as `vit_hybrid_256.yaml`) holding image size, model dimensions, training settings, and output paths.
+* `src/hybrid_vit/` — Core package modules:
+  * `patches.py`: Multi-layer convolutional stem (`HybridPatchEmbedding`) and token/position setup.
+  * `attention.py`: Multi-head self-attention, MLP block, and Transformer encoder block.
+  * `model.py`: Top-level `VisionTransformer` combining the conv stem, encoder stack, and classification head
+* `scripts/` — CLI entrypoints (`train.py`) that wire configs to the package modules and train an instance of the transformer.
+* `notebooks/` — Interactive notebooks for error/confusion analysis.
+* `tests/` — Lightweight shape, NaN, and forward/TTA sanity checks.
+* `pyproject.toml` & `requirements.txt` — Package metadata and Python dependencies.
