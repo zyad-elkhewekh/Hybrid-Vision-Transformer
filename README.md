@@ -25,7 +25,7 @@ flowchart LR
     C --> D["Transformer Encoder × L<br/>(LayerNorm → Multi-Head Self-Attention → MLP)"]
     D --> E["[CLS] Representation"]
     E --> F["Classification Head<br/>(11 Overhead Scene Classes)"]
-
+```
 
 ## Repository Structure
 
