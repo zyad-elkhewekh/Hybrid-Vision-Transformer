@@ -1,0 +1,25 @@
+seed: 42
+
+data:
+  img_size: 256
+  batch_size: 32
+  num_workers: 4
+
+model:
+  name: hybrid_vit
+  img_size: 256
+  patch_size: 16
+  in_channels: 3
+  num_classes: 11
+  embed_dim: 384
+  depth: 6
+  num_heads: 6
+  mlp_ratio: 4.0
+  drop_rate: 0.1
+
+training:
+  epochs: 25
+  lr: 0.0005
+  weight_decay: 0.03
+  use_amp: true
+  tta_views: 4
